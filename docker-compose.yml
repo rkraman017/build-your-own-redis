@@ -1,0 +1,23 @@
+
+services:
+  mini-redis:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: mini-redis:1.1
+    container_name: mini-redis-container
+
+    ports:
+      - "6380:6380"
+
+    environment:
+      REDIS_DATA_DIR: /app/data
+
+    volumes:
+      - mini-redis-data:/app/data
+
+    restart: unless-stopped
+
+volumes:
+  mini-redis-data:
